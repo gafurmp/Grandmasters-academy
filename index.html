@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GrandMaster's Academy - Chess Tutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <button class="brand" aria-label="GrandMaster's Academy home" data-view="home">
+        <span class="brand-mark" data-piece-icon="n"></span>
+        <span>GrandMaster's Academy</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-view="lessons"><span class="nav-icon">▤</span><span>Learn</span></button>
+        <button class="nav-item" data-view="puzzles"><span class="nav-icon">✦</span><span>Puzzles</span></button>
+        <button class="nav-item" data-view="play"><span class="nav-icon" data-piece-icon="p"></span><span>Play</span></button>
+        <button class="nav-item" data-view="analysis"><span class="nav-icon">◫</span><span>Analysis</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="openSettings" type="button" aria-label="Settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="profile">
+          <div class="avatar" id="profileAvatar">?</div>
+          <div class="profile-copy"><strong id="currentProfileName">No player</strong><span id="currentProfileRating">Create a profile</span></div>
+        </div>
+        <label class="profile-switch">Switch player<select id="profileSelect" aria-label="Switch player"></select></label>
+        <button class="add-user-button" id="addUser">+ Add player</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="streak"><span class="flame" data-piece-icon="n"></span><strong>Player rating</strong></div>
+        <div class="top-actions">
+          <div class="rating-chip"><span data-piece-icon="q"></span><strong id="topRating">—</strong><small>RATING</small></div>
+          <div class="notification-wrap">
+            <button class="notification" id="notificationsBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationsPanel">♢<span id="notificationsDot"></span></button>
+            <div class="notifications-panel card" id="notificationsPanel" hidden>
+              <p class="card-kicker">UPDATES</p>
+              <ul id="notificationsList"></ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="home-view" class="view active">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="todayDate"></p>
+            <h1>Welcome, <span id="greetingName">player</span>! <span class="wave">👋</span></h1>
+          </div>
+          <button class="outline-button" id="continueLesson">Continue learning <span>→</span></button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card lesson-card">
+            <div class="card-heading">
+              <div><p class="card-kicker">NEXT LESSON</p><h2 id="homeLessonTitle">Discovering the Sicilian</h2></div>
+              <span class="difficulty" id="homeLessonLevel">Intermediate</span>
+            </div>
+            <div class="lesson-progress"><div class="lesson-progress-fill" id="homeLessonProgress"></div></div>
+            <div class="lesson-body">
+              <div class="board-mini" aria-label="Next lesson chess preview">
+                <div class="board-grid" id="miniBoard"></div>
+              </div>
+              <div class="lesson-copy">
+                <p id="homeLessonText">Learn the main ideas behind Black's most popular defense.</p>
+                <div class="lesson-meta"><span id="homeLessonDuration">◷ 8 min</span><span id="homeLessonCheck">⚑ 1 quick check</span></div>
+                <button class="primary-button" id="startLesson">Start lesson <span>→</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card puzzle-card">
+            <div class="card-heading">
+              <div><p class="card-kicker">DAILY PUZZLE</p><h2 id="dailyPuzzleTitle">Find the best move</h2></div>
+              <span class="puzzle-rating" id="dailyPuzzleRating">850</span>
+            </div>
+            <div class="puzzle-body">
+              <div class="turn-badge" id="dailyPuzzleTurnBadge"><span class="turn-dot white" aria-hidden="true"></span> White to move</div>
+              <div class="board-grid puzzle-board" id="puzzleBoard"></div>
+              <button class="primary-button full" id="solvePuzzle">Solve puzzle <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="card stats-card">
+            <div class="card-heading"><div><p class="card-kicker">THIS WEEK</p><h2>Your progress</h2></div><button class="text-button" id="viewProgressDetails" type="button">View details</button></div>
+            <div class="stats-row">
+              <div><span class="stat-icon purple">▥</span><strong id="lessonsCount">0</strong><small>Lessons</small></div>
+              <div><span class="stat-icon orange">✦</span><strong id="puzzlesCount">0</strong><small>Puzzles</small></div>
+              <div><span class="stat-icon green" data-piece-icon="p"></span><strong id="gamesCount">0</strong><small>Games</small></div>
+            </div>
+            <p class="stats-summary" id="statsSummary">Play games, solve puzzles, and complete lessons to track your progress.</p>
+          </article>
+
+          <article class="card leaderboard-card">
+            <div class="card-heading"><div><p class="card-kicker">LOCAL PLAYERS</p><h2>Rating leaderboard</h2></div></div>
+            <div class="leaderboard" id="leaderboard"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="lessons-view" class="view">
+        <div class="page-heading"><div><p class="eyebrow">YOUR CURRICULUM</p><h1>Lessons</h1></div></div>
+        <div id="lessonLibrary"><div class="lesson-list" id="lessonList"></div></div>
+        <article class="lesson-detail card" id="lessonDetail" hidden>
+          <div class="lesson-detail-header">
+            <button class="text-button" id="backToLessons">← Back to lessons</button>
+            <span class="difficulty" id="lessonBadge"></span>
+          </div>
+          <div class="lesson-detail-content">
+            <div class="lesson-detail-icon" id="lessonIcon"></div>
+            <p class="eyebrow" id="lessonNumber"></p>
+            <h2 id="lessonTitle"></h2>
+            <p class="lesson-intro" id="lessonIntro"></p>
+            <div class="lesson-sections" id="lessonSections"></div>
+            <section class="lesson-quiz">
+              <p class="card-kicker">QUICK CHECK</p>
+              <h3 id="lessonQuestion"></h3>
+              <div class="lesson-choices" id="lessonChoices"></div>
+              <p class="lesson-feedback" id="lessonFeedback" role="status" aria-live="polite"></p>
+              <button class="primary-button" id="nextLesson" hidden>Next lesson <span>→</span></button>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <section id="puzzles-view" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">TRAIN YOUR EYES</p><h1>Puzzle library</h1></div>
+          <div class="puzzle-points-total"><span>★</span><strong id="puzzlePointsTotal">0</strong><small>puzzle points</small></div>
+        </div>
+        <div id="puzzleLibrary">
+          <div class="puzzle-grid" id="puzzleGrid"></div>
+          <section class="puzzle-archive">
+            <button class="archive-toggle" id="togglePuzzleArchive" aria-expanded="false" aria-controls="puzzleArchive">
+              <span>Solved puzzle archive</span>
+              <span id="archiveCount">0 solved</span>
+              <span class="archive-chevron">⌄</span>
+            </button>
+            <div class="archive-content" id="puzzleArchive" hidden>
+              <div class="puzzle-grid" id="puzzleArchiveGrid"></div>
+              <p class="archive-empty" id="puzzleArchiveEmpty">Solved puzzles will be saved here.</p>
+            </div>
+          </section>
+        </div>
+        <article class="puzzle-challenge card" id="puzzleChallenge" hidden>
+          <div class="puzzle-detail-header">
+            <button class="text-button" id="backToPuzzles">← Back to puzzles</button>
+            <span class="difficulty" id="puzzleDifficulty"></span>
+          </div>
+          <div class="puzzle-challenge-layout">
+            <div>
+              <div class="turn-badge" id="puzzleTurnBadge"></div>
+              <p class="puzzle-kings" id="puzzleKingStatus"></p>
+              <div class="board-grid puzzle-active-board" id="puzzleActiveBoard"></div>
+            </div>
+            <div class="puzzle-instructions">
+              <p class="eyebrow">YOUR CHALLENGE</p>
+              <h2 id="puzzleTitle"></h2>
+              <p id="puzzleDescription"></p>
+              <div class="puzzle-status" id="puzzleStatus" role="status" aria-live="polite"></div>
+              <p class="puzzle-reward">★ <strong>+10</strong> puzzle points for a new solve</p>
+              <div class="puzzle-actions">
+                <button class="outline-button" id="resetPuzzle">Reset puzzle</button>
+                <button class="primary-button" id="nextPuzzle">Next puzzle <span>→</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="play-view" class="view">
+        <div class="page-heading"><div><p class="eyebrow">MATCH CENTER</p><h1>Play chess</h1></div></div>
+        <div class="play-layout">
+          <div class="play-options card">
+            <h2>Choose a match</h2>
+            <button class="mode-option active" data-mode="human-ai"><span class="mode-icon" data-piece-icon="p"></span><span><strong>Human vs AI</strong><small>Challenge the computer</small></span><b>›</b></button>
+            <button class="mode-option" data-mode="human-human"><span class="mode-icon mode-pair"><span data-piece-icon="p"></span><span class="outline-icon" data-piece-icon="p"></span></span><span><strong>Human vs Human</strong><small>Play on the same device</small></span><b>›</b></button>
+            <button class="mode-option" data-mode="ai-ai"><span class="mode-icon mode-pair"><span data-piece-icon="n"></span><span data-piece-icon="r"></span></span><span><strong>AI vs AI</strong><small>Watch a simulated match</small></span><b>›</b></button>
+            <label class="difficulty-select">Difficulty
+              <select id="difficultySelect"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option></select>
+            </label>
+            <label class="opponent-select" id="opponentPicker" hidden>Second player
+              <select id="opponentSelect" aria-label="Second player"></select>
+            </label>
+            <button class="primary-button full" id="newGame">Start new game <span>→</span></button>
+          </div>
+          <div class="game-card card">
+            <div class="game-player"><div class="mini-avatar navy" id="blackAvatar">AI</div><strong id="blackName">Academy Bot</strong><span id="gameRating">Medium</span></div>
+            <div class="board-grid game-board" id="gameBoard"></div>
+            <div class="game-player"><div class="mini-avatar coral" id="whiteAvatar">?</div><strong id="whiteName">Player</strong><span id="whiteRating">1200 rating</span></div>
+            <div class="game-status" id="gameStatus" role="status" aria-live="polite">Choose a mode and start a game.</div>
+            <div class="move-history" id="moveHistory" aria-label="Move history">Moves will appear here</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analysis-view" class="view">
+        <div class="page-heading"><div><p class="eyebrow">LEARN FROM YOUR GAMES</p><h1>Game analysis</h1></div></div>
+        <div class="analysis-empty card" id="analysisEmpty">
+          <h2>No games to analyze yet</h2>
+          <p>Complete a game to start building your review history.</p>
+          <button class="primary-button full" data-view="play">Play a game <span>→</span></button>
+        </div>
+        <div class="analysis-layout card" id="analysisContent" hidden>
+          <div>
+            <div class="board-grid analysis-board" id="analysisBoard"></div>
+            <div class="analysis-controls">
+              <button class="outline-button" id="analysisStart" type="button" aria-label="Start position">|‹</button>
+              <button class="outline-button" id="analysisPrev" type="button" aria-label="Previous move">‹</button>
+              <span id="analysisStepLabel">Start</span>
+              <button class="outline-button" id="analysisNext" type="button" aria-label="Next move">›</button>
+              <button class="outline-button" id="analysisEnd" type="button" aria-label="End position">›|</button>
+            </div>
+          </div>
+          <div class="analysis-panel">
+            <h2>Saved games</h2>
+            <div class="saved-games" id="savedGamesList"></div>
+            <div class="game-result" id="analysisResult"></div>
+            <h3>Move list</h3>
+            <div class="analysis-moves" id="analysisMoves"></div>
+            <button class="primary-button" data-view="play">Play another game <span>→</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <dialog class="profile-dialog" id="profileDialog" aria-labelledby="profileDialogTitle">
+      <form id="profileForm">
+        <span class="dialog-mark" data-piece-icon="n"></span>
+        <p class="eyebrow">WELCOME TO GRANDMASTER'S ACADEMY</p>
+        <h2 id="profileDialogTitle">Create your first player</h2>
+        <p class="dialog-copy" id="profileDialogCopy">Create a player profile to get started. Every new player begins at a 1200 rating.</p>
+        <label for="profileName">Player name</label>
+        <input id="profileName" name="profileName" type="text" maxlength="24" autocomplete="off" required placeholder="Enter a name">
+        <p class="form-error" id="profileError" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="outline-button" type="button" id="cancelProfile">Cancel</button>
+          <button class="primary-button" type="submit" id="saveProfile">Create player</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="promotion-dialog" id="promotionDialog" aria-labelledby="promotionTitle">
+      <h2 id="promotionTitle">Choose promotion piece</h2>
+      <div class="promotion-choices" id="promotionChoices"></div>
+    </dialog>
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="settings-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="text-button" type="button" id="closeSettings">Close</button>
+      </div>
+      <label class="settings-field">Board theme
+        <select id="boardThemeSelect">
+          <option value="classic">Classic Green</option>
+          <option value="slate">Academy Slate</option>
+          <option value="walnut">Warm Walnut</option>
+        </select>
+      </label>
+      <div class="settings-actions">
+        <button class="outline-button danger-button" type="button" id="resetProfileProgress">Reset active player progress</button>
+      </div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
